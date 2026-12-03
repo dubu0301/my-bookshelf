@@ -77,9 +77,10 @@ textarea{resize:vertical;min-height:96px}
 .modal{background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:440px;max-height:90vh;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .modal h3{margin:0 0 12px;font-size:1.2rem}
 .stars{display:flex;gap:2px;margin-bottom:12px}
-.stars button{all:unset;cursor:pointer;font-size:1.8rem;color:#c9b69a;line-height:1;padding:2px}
-.stars button.on{color:#e0a43a}
-.stars button:focus-visible{outline:2px solid var(--stamp)}
+.stars span{display:inline-block;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;font-size:1.8rem;color:#c9b69a;line-height:1;padding:6px}
+.stars span.on{color:#e0a43a;transform:scale(1.12)}
+.rtxt{font-size:.9rem;font-weight:700;color:var(--ink);margin:-6px 0 12px}
+.stars span:focus-visible{outline:2px solid var(--stamp)}
 .acts{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .vine{position:absolute;left:-22px;top:-30px;width:46px;pointer-events:none;z-index:2}
 @media (prefers-reduced-motion:reduce){.book{transition:none}.bulb{animation:none}}
@@ -128,6 +129,8 @@ textarea{resize:vertical;min-height:96px}
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
 <div class="modal">
 <h3 id="mt">책 정보</h3>
+<div class="stars" id="stars" role="group" aria-label="별점"></div>
+<div class="rtxt" id="rtxt"></div>
 <label>제목<input id="et" maxlength="20"></label>
 <div class="row">
 <label>작가<input id="ea"></label>
@@ -138,7 +141,7 @@ textarea{resize:vertical;min-height:96px}
 <label class="chk"><input type="checkbox" id="erent"> 대여한 책이에요</label>
 <div class="pk"><span>책등 색</span><div class="sw" id="esw"></div></div>
 <div class="pk"><span>장식</span><div class="seg" id="edeco"></div></div>
-<div class="stars" id="stars" role="radiogroup" aria-label="별점"></div>
+
 <label>감상평<textarea id="er" placeholder="이 책은 어땠나요?"></textarea></label>
 <div class="acts">
 <button class="btn del" id="delBtn">책 빼기</button>
@@ -243,7 +246,7 @@ const e=document.createElement("button");
 e.className="book"+(b.date?" read":"")+(b.rent?" rent":"")+(b.deco&&b.deco!=="none"?" "+b.deco:"");
 e.style.cssText=`--c:${bg};--t:${tc};--h:${hh}px;--w:${b.w}px;--sw:${Math.max(16,Math.min(21,b.w+2))}px`;
 e.setAttribute("aria-label",b.title+(b.date?" (읽음 "+b.date+")":""));
-e.title=b.title;
+e.title=b.title+(b.rating?" "+"★".repeat(b.rating):"");
 e.innerHTML=(b.date?`<span class="stamp"><b>완</b><i>${fmt(b.date)}</i></span>`:"")+`<span class="t"></span>`+(b.rent?`<span class="rentsq"><i>대여</i></span>`:"");
 const tt=e.querySelector(".t");tt.textContent=disp;
 
@@ -260,12 +263,17 @@ c.appendChild(s)});save();
 function openM(b){
 delArm=false;$("delBtn").textContent="책 빼기";cur=b;rating=b.rating||0;mc=b.color;md=b.deco||"none";pk("e");$("eshelf").value=b.shelf||0;$("erent").checked=!!b.rent;
 $("et").value=b.title;$("ea").value=b.author;$("ep").value=b.publisher;$("ed").value=b.date;$("er").value=b.review;
-stars();$("ov").classList.add("on");$("et").focus();
+stars();$("ov").classList.add("on");
 }
+function upd(s){[...s.children].forEach((x,k)=>{x.className=k<rating?"on":"";x.textContent=k<rating?"★":"☆"});const r=$("rtxt");if(r)r.textContent=rating?"별점 "+rating+" / 5":"별점 없음"}
 function stars(){
-const s=$("stars");s.innerHTML="";
-for(let i=1;i<=5;i++){const x=document.createElement("button");x.type="button";x.textContent="★";x.className=i<=rating?"on":"";x.setAttribute("aria-label",i+"점");x.onclick=()=>{rating=rating===i?0:i;stars()};s.appendChild(x)}
+const s=$("stars");if(s.children.length){upd(s);return}
+for(let i=1;i<=5;i++){const x=document.createElement("span");x.textContent="★";x.className=i<=rating?"on":"";x.setAttribute("role","button");x.setAttribute("tabindex","0");x.setAttribute("aria-label",i+"점");x.dataset.i=i;s.appendChild(x)}upd(s);
 }
+let lastT=0,lastI=0;
+function pickStar(ev){const s=$("stars"),t=ev.changedTouches&&ev.changedTouches[0]?ev.changedTouches[0]:ev;let i=0;[...s.children].forEach((x,k)=>{const r=x.getBoundingClientRect();if(t.clientX>=r.left-4&&t.clientX<=r.right+4&&t.clientY>=r.top-10&&t.clientY<=r.bottom+10)i=k+1});if(!i)return;const now=Date.now();if(i===lastI&&now-lastT<350)return;lastT=now;lastI=i;rating=rating===i?0:i;stars()}
+$("stars").addEventListener("touchend",pickStar);$("stars").addEventListener("click",pickStar);
+$("stars").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();const i=+e.target.dataset.i;if(i){rating=rating===i?0:i;stars()}}});
 function closeM(){$("ov").classList.remove("on");cur=null}
 $("closeBtn").onclick=closeM;
 $("ov").onclick=e=>{if(e.target.id==="ov")closeM()};
