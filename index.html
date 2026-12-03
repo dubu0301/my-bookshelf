@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>몽글이의 작은 책장</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--wall1:#f3e6c9;--wall2:#e4cf9f;--ink:#4a3523;--soft:#7b6347;--wood:#b98650;--wood-d:#8a5d34;--back:#7a5230;--card:#fbf3df;--sage:#7a8560;--stamp:#b4452f;--glow:rgba(255,206,120,.55)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wall1:#3a2c1e;--wall2:#2a1f15;--ink:#f1e2c4;--soft:#c9b18a;--wood:#9a6a3c;--wood-d:#6e4627;--back:#4b3019;--card:#46352a;--sage:#9aa77d;--stamp:#e0705a;--glow:rgba(255,190,100,.28)}}
+:root[data-theme="dark"]{--wall1:#3a2c1e;--wall2:#2a1f15;--ink:#f1e2c4;--soft:#c9b18a;--wood:#9a6a3c;--wood-d:#6e4627;--back:#4b3019;--card:#46352a;--sage:#9aa77d;--stamp:#e0705a;--glow:rgba(255,190,100,.28)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:'Pretendard','Pretendard Variable','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:radial-gradient(ellipse 60% 40% at 85% 12%,var(--glow),transparent 70%),linear-gradient(var(--wall1),var(--wall2));background-attachment:fixed;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--wall1);z-index:5}
+main{max-width:760px;margin:0 auto;padding:28px 14px 60px;position:relative}
+h1{font-size:1.7rem;margin:0 0 2px;text-align:center}
+.sub{text-align:center;color:var(--soft);margin:0 0 22px;font-size:.95rem}
+.top{position:relative;height:0}
+.top svg{position:absolute;bottom:-2px;width:74px;height:92px}
+.case{position:relative;background:var(--back);border:14px solid var(--wood);border-radius:6px 6px 2px 2px;box-shadow:0 18px 30px rgba(60,35,10,.35),inset 0 0 30px rgba(0,0,0,.3)}
+.shelf{display:flex;align-items:flex-end;gap:1px;height:160px;padding:0 10px;overflow:hidden;position:relative;border-bottom:14px solid var(--wood);box-shadow:0 6px 8px -4px rgba(0,0,0,.4)}
+.shelf:last-child{border-bottom-width:14px}
+.decor{margin-left:auto;align-self:flex-end;width:44px;height:60px;flex:none}
+.book{all:unset;box-sizing:border-box;cursor:pointer;flex:none;position:absolute;bottom:0;height:var(--h);width:var(--w);background-color:var(--c);color:var(--t);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:3px 3px 0 0;box-shadow:inset 3px 0 4px rgba(255,255,255,.18),inset -3px 0 5px rgba(0,0,0,.25);display:flex;justify-content:center;align-items:flex-start;transition:transform .18s}
+.book:hover,.book:focus-visible{transform:translateY(-8px)}
+.book:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.book::before,.book::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--t);opacity:.35}
+.book::before{top:6px}.book::after{bottom:6px}
+.book.rib::before,.book.rib::after{height:6px;opacity:.95;background:#fff6e2}
+.book.lace::before,.book.lace::after{opacity:1;height:9px;background:linear-gradient(#fff6e2,#fff6e2) top/100% 2px no-repeat,radial-gradient(circle at 50% 0,#fff6e2 0 2.6px,transparent 3px) 0 2px/6px 7px repeat-x}
+.book.lace::after{transform:scaleY(-1)}
+.book.check{background-image:linear-gradient(rgba(255,255,255,.3) 50%,transparent 0),linear-gradient(90deg,rgba(255,255,255,.3) 50%,transparent 0);background-size:6px 6px}
+.book.flower{--fl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cg fill='%23fff6e2' opacity='.9'%3E%3Ccircle cx='3' cy='1.8' r='1.3'/%3E%3Ccircle cx='5' cy='3.4' r='1.3'/%3E%3Ccircle cx='4.2' cy='5.5' r='1.3'/%3E%3Ccircle cx='1.8' cy='5.5' r='1.3'/%3E%3Ccircle cx='1' cy='3.4' r='1.3'/%3E%3C/g%3E%3Ccircle cx='3' cy='3.8' r='.9' fill='%23e8b84a'/%3E%3C/svg%3E");background-image:var(--fl),var(--fl);background-position:0 0,6px 6px;background-size:12px 12px}
+.book.check .t,.book.flower .t{text-shadow:0 0 3px var(--c),0 0 3px var(--c),0 0 2px var(--c)}
+.book .t{writing-mode:vertical-rl;text-orientation:upright;font-size:9px;font-weight:700;line-height:1;padding:calc(var(--sw) + 18px) 0 12px;white-space:nowrap}
+.book:not(.read) .t{padding-top:16px}
+.stamp{position:absolute;top:15px;left:50%;transform:translateX(-50%) rotate(-8deg);width:var(--sw);height:var(--sw);border-radius:50%;background:#fff6e2;border:1.5px solid var(--stamp);color:var(--stamp);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.stamp b{font-size:8px}.stamp i{font-style:normal;font-weight:700;font-size:5px;margin-top:1px;letter-spacing:-.4px}
+.rentsq{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:2px;background:#4f8a4a;color:#fff;font-size:5.5px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;letter-spacing:-.3px;border:1px solid rgba(255,255,255,.75);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.book.rent .t{padding-bottom:34px}
+.rentsq i{display:block;font-style:normal;font-size:10px;transform:scale(.45);white-space:nowrap;writing-mode:horizontal-tb;text-orientation:mixed;letter-spacing:0}
+.chk{flex-direction:row;align-items:center;gap:8px;font-size:.9rem;color:var(--ink)}
+.chk input{width:auto}
+.empty{align-self:center;color:#f3e6c9;opacity:.8;font-size:.9rem;padding:0 8px}
+.rug{height:16px;margin:0 -6px;border-radius:0 0 8px 8px;background:var(--wood-d)}
+.add{margin-top:28px;background:var(--card);border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(80,50,20,.2);border:1px solid rgba(138,93,52,.3)}
+.add h2{margin:0 0 12px;font-size:1.1rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+label{display:flex;flex-direction:column;font-size:.85rem;color:var(--soft);flex:1 1 150px;gap:3px;margin-bottom:10px}
+input,textarea,select{font:inherit;color:var(--ink);background:transparent;border:1px solid rgba(138,93,52,.5);border-radius:8px;padding:8px 10px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--sage);outline-offset:1px}
+textarea{resize:vertical;min-height:96px}
+.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 22px;background:var(--sage);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--soft);border:1px solid rgba(138,93,52,.5)}
+.btn.del{background:transparent;color:var(--stamp);padding-left:8px;padding-right:8px}
+.btn:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.pk{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:.85rem;color:var(--soft)}
+.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.7);cursor:pointer;box-shadow:0 0 0 1px rgba(80,50,20,.4);padding:0}
+.sw button.on{box-shadow:0 0 0 2px var(--ink)}
+.sw input[type=color]{width:34px;height:28px;padding:0;border:0;background:none;cursor:pointer;border-radius:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:inherit;cursor:pointer;border:1px solid rgba(138,93,52,.5);background:transparent;color:var(--ink);border-radius:999px;padding:4px 14px}
+.seg button.on{background:var(--sage);color:#fff;border-color:var(--sage)}
+.case::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 0,rgba(255,200,110,.25),transparent 60%),radial-gradient(ellipse at 8% 100%,rgba(255,190,100,.15),transparent 55%)}
+.lights{position:relative;height:40px;margin:0 0 14px}
+.lights svg{position:absolute;left:0;top:0}
+.bulb{position:absolute;width:8px;height:11px;border-radius:50% 50% 55% 55%;background:#ffd88a;box-shadow:0 0 7px 3px rgba(255,200,100,.6),0 0 22px 9px rgba(255,190,90,.22);animation:tw 4.5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.7}}
+.cat{position:absolute;left:10px;top:4px;width:98px;font-size:11px;padding:1px 8px;border-radius:5px;background:#f3e6c9;color:#4a3523;border:1px solid rgba(80,50,20,.4);box-shadow:0 1px 2px rgba(0,0,0,.3);z-index:2}
+.xdel{position:absolute;left:114px;top:5px;width:16px;height:16px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.25);color:#f3e6c9;font-size:11px;line-height:16px;cursor:pointer;z-index:2}
+.book.ghost{transform:rotate(3deg)}
+.ov{position:fixed;inset:0;background:rgba(40,25,10,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.on{display:flex}
+.modal{background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:440px;max-height:90vh;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.modal h3{margin:0 0 12px;font-size:1.2rem}
+.stars{display:flex;gap:2px;margin-bottom:12px}
+.stars button{all:unset;cursor:pointer;font-size:1.8rem;color:#c9b69a;line-height:1;padding:2px}
+.stars button.on{color:#e0a43a}
+.stars button:focus-visible{outline:2px solid var(--stamp)}
+.acts{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.vine{position:absolute;left:-22px;top:-30px;width:46px;pointer-events:none;z-index:2}
+@media (prefers-reduced-motion:reduce){.book{transition:none}.bulb{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="p1" viewBox="0 0 62 84"><path d="M31 56C31 40 24 30 12 26c0 14 8 24 19 30zM31 56c0-18 8-30 20-34-1 16-9 28-20 34zM31 56c-2-14 0-28 4-40 6 12 4 28-4 40z" fill="#5f7a47"/><path d="M14 58h34l-5 24H19z" fill="#c0694a"/><rect x="12" y="55" width="38" height="7" rx="2" fill="#d27d5c"/></symbol>
+<symbol id="p2" viewBox="0 0 62 84"><g fill="#6f8a52"><circle cx="31" cy="26" r="11"/><circle cx="19" cy="38" r="10"/><circle cx="43" cy="38" r="10"/><circle cx="31" cy="42" r="10"/></g><path d="M16 56h30l-4 26H20z" fill="#e5d3b0"/><rect x="14" y="53" width="34" height="7" rx="2" fill="#f0e2c4"/></symbol>
+<symbol id="p3" viewBox="0 0 62 84"><path d="M31 58C22 44 12 38 6 40c4 10 12 18 25 18zM31 58c-4-20-2-36 4-50 6 14 6 32-4 50zM31 58c9-14 19-20 26-18-5 10-13 18-26 18z" fill="#4f6b4a"/><path d="M13 58h36l-5 24H18z" fill="#8b6a49"/><rect x="11" y="55" width="40" height="7" rx="2" fill="#a07e58"/></symbol>
+<symbol id="candle" viewBox="0 0 62 84"><rect x="20" y="56" width="22" height="26" rx="3" fill="#f4e7c8"/><rect x="22" y="48" width="18" height="12" rx="2" fill="#f4e7c8"/><path d="M31 28c7 8 6 16 0 20-6-4-7-12 0-20z" fill="#ffc15a"/><circle cx="31" cy="42" r="14" fill="#ffc15a" opacity=".25"/></symbol>
+</svg>
+
+<main>
+<h1>몽글이의 작은 책장</h1>
+<p class="sub">읽은 책에는 ‘완’ 스티커를 붙여요.</p>
+
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div class="top" aria-hidden="true">
+
+
+
+</div>
+<div class="case" id="case"></div>
+<div class="rug"></div>
+<div class="acts" style="margin-top:12px;justify-content:center"><button class="btn ghost" id="popShelf" type="button">− 줄 빼기</button><button class="btn ghost" id="addShelf" type="button">+ 줄 추가</button></div>
+
+<section class="add">
+<h2>새 책 꽂기</h2>
+<div class="row">
+<label>제목<input id="nt" maxlength="20" placeholder="책 제목"></label>
+<label>작가<input id="na" maxlength="30" placeholder="작가"></label>
+</div>
+<div class="row">
+<label>출판사<input id="np" maxlength="30" placeholder="출판사"></label>
+<label>읽은 날짜 (읽었다면)<input id="nd" type="date"></label>
+<label>줄<select id="nshelf"></select></label>
+<label class="chk"><input type="checkbox" id="nrent"> 대여한 책이에요</label>
+</div>
+<div class="pk"><span>책등 색 (직접 고르려면 맨 끝 팔레트)</span><div class="sw" id="nsw"></div></div>
+<div class="pk"><span>장식</span><div class="seg" id="ndeco"></div></div>
+<div class="acts"><button class="btn" id="addBtn">책장에 꽂기</button></div>
+</section>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="modal">
+<h3 id="mt">책 정보</h3>
+<label>제목<input id="et" maxlength="20"></label>
+<div class="row">
+<label>작가<input id="ea"></label>
+<label>출판사<input id="ep"></label>
+</div>
+<label>읽은 날짜 (입력하면 ‘완’ 스티커가 붙어요)<input id="ed" type="date"></label>
+<label>줄<select id="eshelf"></select></label>
+<label class="chk"><input type="checkbox" id="erent"> 대여한 책이에요</label>
+<div class="pk"><span>책등 색</span><div class="sw" id="esw"></div></div>
+<div class="pk"><span>장식</span><div class="seg" id="edeco"></div></div>
+<div class="stars" id="stars" role="radiogroup" aria-label="별점"></div>
+<label>감상평<textarea id="er" placeholder="이 책은 어땠나요?"></textarea></label>
+<div class="acts">
+<button class="btn del" id="delBtn">책 빼기</button>
+<button class="btn ghost" id="closeBtn">닫기</button>
+<button class="btn" id="saveBtn">저장</button>
+</div>
+</div>
+</div>
+
+<script>
+const PAL=[["#8c4a3b","#f6e7d0"],["#5f7050","#f3ecd6"],["#c9a66b","#3d2b18"],["#3f5a63","#eef0e6"],["#a56a6a","#fbeee4"],["#d8c7a3","#3d2b18"],["#6b5b7b","#f3ebf0"],["#b5654a","#fbeedd"],["#35453d","#e9e5cf"]];
+const KEY="cozy-bookshelf-v1";
+let books=[],cur=null,rating=0;
+const $=id=>document.getElementById(id);
+function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(books))}catch(e){}}
+function mk(t,a,p,d,r,v,rv){const n=books.length+Math.floor(Math.random()*50);return{id:Date.now()+Math.random(),title:t,author:a||"",publisher:p||"",date:d||"",rating:r||0,review:rv||"",color:PAL[n%PAL.length][0],deco:"none",h:100+Math.floor(Math.random()*26),k:.9+Math.random()*.16}}
+books=load()||[
+mk("어린 왕자","생텍쥐페리","문학동네","2026-10-12",5,0,"다시 읽어도 좋은 책."),
+mk("모모","미하엘 엔데","비룡소","2026-11-03",4),
+mk("데미안","헤르만 헤세","민음사"),
+mk("작은 아씨들","루이자 메이 올콧","시공주니어","2026-09-21",5),
+mk("월든","헨리 데이비드 소로","은행나무")
+];
+const fmt=d=>d?d.slice(2,4)+"/"+d.slice(5,7):"";
+books.forEach((b,i)=>{if(b.shelf==null)b.shelf=0;if(!b.color){b.color=PAL[(b.ci||0)%PAL.length][0];b.deco=i%3===1?"lace":"none";b.k=.9+Math.random()*.16;b.h=100+Math.floor(Math.random()*26)}if(b.h<100)b.h+=14});
+function lights(){const L=$("lights"),W=L.clientWidth;L.innerHTML="";if(!W)return;
+const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("width",W);s.setAttribute("height",40);s.innerHTML=`<path d="M0,3Q${W/2},46 ${W},3" fill="none" stroke="#7a5a35" stroke-width="1.2"/>`;L.appendChild(s);
+const n=Math.max(6,Math.round(W/44));
+for(let i=1;i<n;i++){const t=i/n,y=3*((1-t)**2+t*t)+92*t*(1-t),e=document.createElement("span");e.className="bulb";e.style.left=(t*W-4)+"px";e.style.top=(y+1)+"px";e.style.animationDelay=(-Math.random()*4.5)+"s";L.appendChild(e)}}
+const SKEY=KEY+"-sh";
+function loadSH(){try{const s=localStorage.getItem(SKEY);if(s)return JSON.parse(s)}catch(e){}return null}
+function saveSH(){try{localStorage.setItem(SKEY,JSON.stringify(SH))}catch(e){}}
+let SH=loadSH()||[{name:"소설"},{name:"에세이"},{name:"읽고 싶은 책"},{name:"기타"}];
+function fillSel(){["nshelf","eshelf"].forEach(id=>{const s=$(id),v=s.value;s.innerHTML="";SH.forEach((h,i)=>{const o=document.createElement("option");o.value=i;o.textContent=(i+1)+"번째 줄";s.appendChild(o)});s.value=v&&+v<SH.length?v:0})}
+function catTag(sh,i){const f=document.createDocumentFragment(),n=document.createElement("input");n.className="cat";n.value=sh.name;n.maxLength=12;n.setAttribute("aria-label","칸 이름");n.onchange=()=>{sh.name=n.value.trim()||"이름 없음";saveSH();fillSel()};f.appendChild(n);
+if(SH.length>1){const x=document.createElement("button");x.type="button";x.className="xdel";x.textContent="×";x.setAttribute("aria-label","이 칸 지우기");x.onclick=()=>delShelf(i);f.appendChild(x)}return f}
+function delShelf(i){if(!confirm("이 칸을 지울까요? 안에 있는 책은 첫 번째 칸으로 옮겨져요."))return;books.forEach(b=>{if(b.shelf===i)b.shelf=0;else if(b.shelf>i)b.shelf--});SH.splice(i,1);saveSH();save();fillSel();render()}
+$("popShelf").onclick=()=>{if(SH.length<=1)return;const i=SH.length-1;books.forEach(b=>{if(b.shelf>=i){b.shelf=i-1;b.f=null}});SH.pop();saveSH();save();fillSel();render()};
+$("addShelf").onclick=()=>{if(SH.length>=8)return;SH.push({name:"새 칸"});saveSH();fillSel();render()};
+let JD=false,DR=null,U=300;
+function layout(list,U){
+const it=list.map(b=>({b,x:b.f==null?null:10+b.f*U}));
+let end=10;it.forEach(o=>{if(o.x!=null)end=Math.max(end,o.x+o.b.w+1)});
+it.forEach(o=>{if(o.x==null){o.x=end;end+=o.b.w+1}});
+it.sort((a,c)=>a.x-c.x);
+let cur=10;it.forEach(o=>{o.x=Math.max(o.x,cur);cur=o.x+o.b.w+1});
+let lim=10+U;for(let k=it.length-1;k>=0;k--){const o=it[k];if(o.x+o.b.w>lim)o.x=Math.max(10,lim-o.b.w);lim=o.x-1}
+it.forEach(o=>{o.b.f=Math.max(0,(o.x-10)/U)});
+return it}
+function dragStart(ev,b,el){
+if(ev.button>0||DR)return;
+DR={b,el,x:ev.clientX,y:ev.clientY,on:false,t:null};
+const go=()=>{if(!DR)return;DR.on=true;JD=true;const r=el.getBoundingClientRect();DR.dx=DR.x-r.left;DR.dy=DR.y-r.top;
+const g=el.cloneNode(true);g.classList.add("ghost");g.style.position="fixed";g.style.margin="0";g.style.pointerEvents="none";g.style.zIndex=50;g.style.left=(DR.x-DR.dx)+"px";g.style.top=(DR.y-DR.dy)+"px";
+document.body.appendChild(g);DR.g=g;el.style.opacity=".25";try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}};
+DR.go=go;
+if(ev.pointerType!=="mouse")DR.t=setTimeout(go,350);
+addEventListener("pointermove",dm);addEventListener("pointerup",du);addEventListener("pointercancel",du)}
+function dm(ev){
+if(!DR)return;
+if(!DR.on){const d=Math.hypot(ev.clientX-DR.x,ev.clientY-DR.y);if(ev.pointerType==="mouse"){if(d>5)DR.go()}else if(d>8)endDrag(false);return}
+DR.g.style.left=(ev.clientX-DR.dx)+"px";DR.g.style.top=(ev.clientY-DR.dy)+"px";
+if(ev.clientY<70)scrollBy(0,-14);else if(ev.clientY>innerHeight-70)scrollBy(0,14);
+const t=document.elementFromPoint(ev.clientX,ev.clientY),sh=t&&t.closest&&t.closest(".shelf");
+if(!sh)return;
+const rr=sh.getBoundingClientRect();let nx=ev.clientX-rr.left-DR.dx;nx=Math.max(10,Math.min(10+U-DR.b.w,nx));
+
+if(DR.el.parentNode!==sh){const em=sh.querySelector(".empty");if(em)em.style.display="none";sh.appendChild(DR.el)}DR.el.style.left=nx+"px"}
+function endDrag(drop){
+if(!DR)return;clearTimeout(DR.t);
+removeEventListener("pointermove",dm);removeEventListener("pointerup",du);removeEventListener("pointercancel",du);
+if(DR.on){DR.g.remove();DR.el.style.opacity="";
+if(drop){DR.b.shelf=+DR.el.parentNode.dataset.i;DR.b.f=Math.max(0,(parseFloat(DR.el.style.left)-10)/U)}
+render();setTimeout(()=>{JD=false},80)}
+DR=null}
+function du(ev){endDrag(ev.type==="pointerup")}
+addEventListener("touchmove",e=>{if(DR&&DR.on)e.preventDefault()},{passive:false});
+const tcol=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?"#3d2b18":"#f6ecd8"};
+const SW=["#8c4a3b","#b5654a","#c9a66b","#d8c7a3","#5f7050","#35453d","#3f5a63","#6b5b7b","#a56a6a","#e8c9c4","#f1e6cf","#2f2a26"];
+let mc="",md="none",nc=SW[0],nd2="none";
+function pk(id){
+const [gc,sc,gd,sd]=id==="n"?[()=>nc,v=>nc=v,()=>nd2,v=>nd2=v]:[()=>mc,v=>mc=v,()=>md,v=>md=v];
+const s=$(id+"sw");s.innerHTML="";
+SW.forEach(c=>{const b=document.createElement("button");b.type="button";b.style.background=c;b.setAttribute("aria-label","색 "+c);if(gc()===c)b.className="on";b.onclick=()=>{sc(c);pk(id)};s.appendChild(b)});
+const i=document.createElement("input");i.type="color";i.value=gc()||SW[0];i.setAttribute("aria-label","직접 고르기");i.oninput=()=>{sc(i.value)};i.onchange=()=>pk(id);s.appendChild(i);
+const g=$(id+"deco");g.innerHTML="";
+[["none","없음"],["lace","레이스"],["check","체크"],["flower","꽃무늬"],["rib","리본"]].forEach(([v,l])=>{const b=document.createElement("button");b.type="button";b.textContent=l;if(gd()===v)b.className="on";b.onclick=()=>{sd(v);pk(id)};g.appendChild(b)});
+}
+const decors=["p1","p3","candle","p2"];
+function render(){
+const c=$("case");c.innerHTML="";
+const inner=Math.max(200,c.clientWidth-20-48);U=inner;const slot=Math.min(30,Math.floor(inner/10.4)-1);books.forEach(b=>{b.w=Math.round(slot*(b.k||1))});
+
+
+
+SH.forEach((sh,i)=>{const list=books.filter(b=>(b.shelf||0)===i);
+const s=document.createElement("div");s.className="shelf";s.dataset.i=i;
+layout(list,inner).forEach(({b,x:lx})=>{
+const bg=b.color,tc=tcol(bg);const sw0=Math.max(16,Math.min(21,b.w+2)),ts=b.title.replace(/\s+/g,""),disp=[...ts].length>6?[...ts].slice(0,6).join("")+"…":ts,L=Math.max(1,[...disp].length),pad=(b.date?sw0+18:16)+12+(b.rent?22:0),hh=Math.min(148,Math.max(b.h,Math.ceil(L*7)+pad));
+const e=document.createElement("button");
+e.className="book"+(b.date?" read":"")+(b.rent?" rent":"")+(b.deco&&b.deco!=="none"?" "+b.deco:"");
+e.style.cssText=`--c:${bg};--t:${tc};--h:${hh}px;--w:${b.w}px;--sw:${Math.max(16,Math.min(21,b.w+2))}px`;
+e.setAttribute("aria-label",b.title+(b.date?" (읽음 "+b.date+")":""));
+e.title=b.title;
+e.innerHTML=(b.date?`<span class="stamp"><b>완</b><i>${fmt(b.date)}</i></span>`:"")+`<span class="t"></span>`+(b.rent?`<span class="rentsq"><i>대여</i></span>`:"");
+const tt=e.querySelector(".t");tt.textContent=disp;
+
+
+tt.style.fontSize=Math.max(6,Math.min(7.5,(hh-pad)/L))+"px";
+e.style.left=lx+"px";e.dataset.id=b.id;e.oncontextmenu=ev=>ev.preventDefault();e.onclick=()=>{if(!JD)openM(b)};e.onpointerdown=ev=>dragStart(ev,b,e);
+s.appendChild(e)});
+if(!list.length){const m=document.createElement("span");m.className="empty";m.textContent="책을 끌어다 놓아요";s.appendChild(m)}
+const d=document.createElementNS("http://www.w3.org/2000/svg","svg");
+d.setAttribute("class","decor");d.setAttribute("viewBox","0 0 62 84");d.innerHTML=`<use href="#${decors[i%4]}"/>`;
+if(i%4!==3)s.appendChild(d);
+c.appendChild(s)});save();
+}
+function openM(b){
+delArm=false;$("delBtn").textContent="책 빼기";cur=b;rating=b.rating||0;mc=b.color;md=b.deco||"none";pk("e");$("eshelf").value=b.shelf||0;$("erent").checked=!!b.rent;
+$("et").value=b.title;$("ea").value=b.author;$("ep").value=b.publisher;$("ed").value=b.date;$("er").value=b.review;
+stars();$("ov").classList.add("on");$("et").focus();
+}
+function stars(){
+const s=$("stars");s.innerHTML="";
+for(let i=1;i<=5;i++){const x=document.createElement("button");x.type="button";x.textContent="★";x.className=i<=rating?"on":"";x.setAttribute("aria-label",i+"점");x.onclick=()=>{rating=rating===i?0:i;stars()};s.appendChild(x)}
+}
+function closeM(){$("ov").classList.remove("on");cur=null}
+$("closeBtn").onclick=closeM;
+$("ov").onclick=e=>{if(e.target.id==="ov")closeM()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+$("saveBtn").onclick=()=>{
+if(!cur)return;
+const t=$("et").value.trim();if(!t){$("et").focus();return}
+Object.assign(cur,{title:t,author:$("ea").value.trim(),publisher:$("ep").value.trim(),date:$("ed").value,review:$("er").value,rating,color:mc,deco:md,shelf:+$("eshelf").value,rent:$("erent").checked});
+save();closeM();render()};
+let delArm=false;
+$("delBtn").onclick=()=>{
+if(!cur)return;
+if(!delArm){delArm=true;$("delBtn").textContent="정말 뺄까요?";setTimeout(()=>{delArm=false;$("delBtn").textContent="책 빼기"},3000);return}
+delArm=false;$("delBtn").textContent="책 빼기";books=books.filter(b=>b!==cur);save();closeM();render()};
+$("addBtn").onclick=()=>{
+const t=$("nt").value.trim();if(!t){$("nt").focus();return}
+const nb=mk(t,$("na").value.trim(),$("np").value.trim(),$("nd").value);nb.color=nc;nb.deco=nd2;nb.shelf=+$("nshelf").value;nb.rent=$("nrent").checked;books.push(nb);
+["nt","na","np","nd"].forEach(i=>$(i).value="");$("nrent").checked=false;
+save();render()};
+$("nt").addEventListener("keydown",e=>{if(e.key==="Enter")$("addBtn").click()});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{render();lights()},120)});lights();
+pk("n");fillSel();
+render();
+</script>
+</body>
+</html>
